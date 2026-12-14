@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "skystrike",
+  "version": "${version}",
+  "name": "Sky Strike",
+  "description": "A missile that dives out of the sky and detonates with a huge, realistic explosion: smoke column, debris, dust ring.",
+  "authors": ["you"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.skystrike.SkyStrike"],
+    "client": ["com.skystrike.SkyStrikeClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
