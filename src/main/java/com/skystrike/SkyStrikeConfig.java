@@ -13,20 +13,24 @@ public final class SkyStrikeConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     public static SkyStrikeConfig INSTANCE = new SkyStrikeConfig();
 
-    /** Master switch: when false the missile does nothing. */
+    /** Master switch: when false the drone does nothing. */
     public boolean enabled = true;
     /** Explosion power (TNT = 4). */
     public float power = 7.0f;
     /** false = the explosion only damages entities, blocks stay intact. */
     public boolean destroyBlocks = true;
     /** Max distance to the target block. */
-    public int maxRange = 128;
-    /** Height the missile starts from above the target. */
-    public int dropHeight = 70;
-    /** Horizontal offset of the start point (diagonal dive). */
-    public int dropOffset = 35;
-    /** Flight speed in blocks per tick. */
-    public double speed = 3.0;
+    public int maxRange = 96;
+    /** How far (horizontally) behind the target the drone starts. */
+    public int startDistance = 90;
+    /** Cruise altitude above the target. */
+    public int cruiseHeight = 45;
+    /** Horizontal distance to the target at which the drone starts diving. */
+    public int diveDistance = 45;
+    /** Cruise speed, blocks per tick (1.0 = 20 blocks/s). */
+    public double cruiseSpeed = 1.2;
+    /** Dive speed, blocks per tick. */
+    public double diveSpeed = 2.2;
     /** Cooldown after launch, in ticks. */
     public int cooldownTicks = 40;
     /** Smoke column lifetime in ticks. */

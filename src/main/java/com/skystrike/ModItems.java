@@ -10,7 +10,7 @@ import net.minecraft.util.Identifier;
 import java.util.function.Function;
 
 public final class ModItems {
-    public static final Item MISSILE = register("missile", s -> new MissileItem(s.maxCount(16)));
+    public static final Item SHAHED = register("shahed", s -> new DroneItem(s.maxCount(16)));
 
     private static Item register(String name, Function<Item.Settings, Item> factory) {
         RegistryKey<Item> key = RegistryKey.of(RegistryKeys.ITEM, Identifier.of(SkyStrike.MOD_ID, name));

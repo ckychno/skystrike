@@ -28,13 +28,18 @@ final class ClothConfigScreen {
                 .setDefaultValue(def.power).setSaveConsumer(v -> cfg.power = v).build());
         c.addEntry(e.startIntSlider(Text.translatable("config.skystrike.maxRange"), cfg.maxRange, 16, 256)
                 .setDefaultValue(def.maxRange).setSaveConsumer(v -> cfg.maxRange = v).build());
-        c.addEntry(e.startIntSlider(Text.translatable("config.skystrike.dropHeight"), cfg.dropHeight, 10, 200)
-                .setDefaultValue(def.dropHeight).setSaveConsumer(v -> cfg.dropHeight = v).build());
-        c.addEntry(e.startIntSlider(Text.translatable("config.skystrike.dropOffset"), cfg.dropOffset, 0, 100)
-                .setDefaultValue(def.dropOffset).setSaveConsumer(v -> cfg.dropOffset = v).build());
-        c.addEntry(e.startDoubleField(Text.translatable("config.skystrike.speed"), cfg.speed)
+        c.addEntry(e.startIntSlider(Text.translatable("config.skystrike.startDistance"), cfg.startDistance, 20, 200)
+                .setDefaultValue(def.startDistance).setSaveConsumer(v -> cfg.startDistance = v).build());
+        c.addEntry(e.startIntSlider(Text.translatable("config.skystrike.cruiseHeight"), cfg.cruiseHeight, 10, 200)
+                .setDefaultValue(def.cruiseHeight).setSaveConsumer(v -> cfg.cruiseHeight = v).build());
+        c.addEntry(e.startIntSlider(Text.translatable("config.skystrike.diveDistance"), cfg.diveDistance, 10, 150)
+                .setDefaultValue(def.diveDistance).setSaveConsumer(v -> cfg.diveDistance = v).build());
+        c.addEntry(e.startDoubleField(Text.translatable("config.skystrike.cruiseSpeed"), cfg.cruiseSpeed)
+                .setMin(0.2).setMax(4.0)
+                .setDefaultValue(def.cruiseSpeed).setSaveConsumer(v -> cfg.cruiseSpeed = v).build());
+        c.addEntry(e.startDoubleField(Text.translatable("config.skystrike.diveSpeed"), cfg.diveSpeed)
                 .setMin(0.5).setMax(6.0)
-                .setDefaultValue(def.speed).setSaveConsumer(v -> cfg.speed = v).build());
+                .setDefaultValue(def.diveSpeed).setSaveConsumer(v -> cfg.diveSpeed = v).build());
         c.addEntry(e.startIntSlider(Text.translatable("config.skystrike.cooldown"), cfg.cooldownTicks, 0, 600)
                 .setDefaultValue(def.cooldownTicks).setSaveConsumer(v -> cfg.cooldownTicks = v).build());
         c.addEntry(e.startIntSlider(Text.translatable("config.skystrike.smokeTicks"), cfg.smokeTicks, 20, 400)

@@ -16,7 +16,7 @@ public class SkyStrike implements ModInitializer {
         SkyStrikeConfig.load();
         ModItems.init();
         ModEntities.init();
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT).register(e -> e.add(ModItems.MISSILE));
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT).register(e -> e.add(ModItems.SHAHED));
         ServerTickEvents.END_WORLD_TICK.register(ExplosionFx::tick);
     }
 }
