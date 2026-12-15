@@ -25,6 +25,13 @@ public class MissileItem extends Item {
         SkyStrikeConfig cfg = SkyStrikeConfig.INSTANCE;
         ItemStack stack = user.getStackInHand(hand);
 
+        if (!cfg.enabled) {
+            if (!world.isClient) {
+                user.sendMessage(Text.translatable("message.skystrike.disabled"), true);
+            }
+            return ActionResult.FAIL;
+        }
+
         HitResult hit = user.raycast(cfg.maxRange, 1.0f, false);
         if (hit.getType() != HitResult.Type.BLOCK) {
             if (!world.isClient) {

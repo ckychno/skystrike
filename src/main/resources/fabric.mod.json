@@ -9,7 +9,12 @@
   "environment": "*",
   "entrypoints": {
     "main": ["com.skystrike.SkyStrike"],
-    "client": ["com.skystrike.SkyStrikeClient"]
+    "client": ["com.skystrike.SkyStrikeClient"],
+    "modmenu": ["com.skystrike.ModMenuIntegration"]
+  },
+  "suggests": {
+    "modmenu": "*",
+    "cloth-config": "*"
   },
   "depends": {
     "fabricloader": ">=0.16.0",

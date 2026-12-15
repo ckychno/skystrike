@@ -13,6 +13,8 @@ public final class SkyStrikeConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     public static SkyStrikeConfig INSTANCE = new SkyStrikeConfig();
 
+    /** Master switch: when false the missile does nothing. */
+    public boolean enabled = true;
     /** Explosion power (TNT = 4). */
     public float power = 7.0f;
     /** false = the explosion only damages entities, blocks stay intact. */
@@ -37,9 +39,18 @@ public final class SkyStrikeConfig {
                 SkyStrikeConfig c = GSON.fromJson(Files.readString(file), SkyStrikeConfig.class);
                 if (c != null) INSTANCE = c;
             }
-            Files.writeString(file, GSON.toJson(INSTANCE));
         } catch (Exception e) {
-            SkyStrike.LOGGER.error("Could not read/write config, using defaults", e);
+            SkyStrike.LOGGER.error("Could not read config, using defaults", e);
+        }
+        save();
+    }
+
+    public static void save() {
+        Path file = FabricLoader.getInstance().getConfigDir().resolve("skystrike.json");
+        try {
+            Files.writeString(file, GSON.toJson(INSTANCE));
+        } catch (IOException e) {
+            SkyStrike.LOGGER.error("Could not write config", e);
         }
     }
 }

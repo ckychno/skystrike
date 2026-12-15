@@ -1,5 +1,17 @@
 {
   "item.skystrike.missile": "Ракета",
   "entity.skystrike.missile": "Ракета",
-  "message.skystrike.no_target": "Посмотрите на блок в пределах дальности"
+  "message.skystrike.no_target": "Посмотрите на блок в пределах дальности",
+  "message.skystrike.disabled": "Sky Strike выключен в настройках мода",
+  "config.skystrike.title": "Настройки Sky Strike",
+  "config.skystrike.general": "Основные",
+  "config.skystrike.enabled": "Включить ракету",
+  "config.skystrike.destroyBlocks": "Разрушать блоки",
+  "config.skystrike.power": "Мощность взрыва (TNT = 4)",
+  "config.skystrike.maxRange": "Макс. дальность (блоков)",
+  "config.skystrike.dropHeight": "Высота старта над целью",
+  "config.skystrike.dropOffset": "Горизонтальный сдвиг старта",
+  "config.skystrike.speed": "Скорость ракеты (блоков/тик)",
+  "config.skystrike.cooldown": "Перезарядка (тиков)",
+  "config.skystrike.smokeTicks": "Длительность дыма (тиков)"
 }
