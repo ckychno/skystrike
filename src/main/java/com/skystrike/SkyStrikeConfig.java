@@ -15,6 +15,8 @@ public final class SkyStrikeConfig {
 
     /** Master switch: when false the drone does nothing. */
     public boolean enabled = true;
+    /** Shows drone status in the action bar (distance to target). */
+    public boolean debug = true;
     /** Explosion power (TNT = 4). */
     public float power = 7.0f;
     /** false = the explosion only damages entities, blocks stay intact. */

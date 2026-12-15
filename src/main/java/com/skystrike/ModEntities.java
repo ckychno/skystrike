@@ -15,7 +15,7 @@ public final class ModEntities {
             Registries.ENTITY_TYPE,
             SHAHED_ID,
             EntityType.Builder.<DroneEntity>create(DroneEntity::new, SpawnGroup.MISC)
-                    .dimensions(1.2f, 0.6f)
+                    .dimensions(2.0f, 0.8f)
                     .maxTrackingRange(20)
                     .trackingTickInterval(1)
                     .build(RegistryKey.of(RegistryKeys.ENTITY_TYPE, SHAHED_ID)));

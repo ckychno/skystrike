@@ -23,6 +23,8 @@ final class ClothConfigScreen {
                 .setDefaultValue(def.enabled).setSaveConsumer(v -> cfg.enabled = v).build());
         c.addEntry(e.startBooleanToggle(Text.translatable("config.skystrike.destroyBlocks"), cfg.destroyBlocks)
                 .setDefaultValue(def.destroyBlocks).setSaveConsumer(v -> cfg.destroyBlocks = v).build());
+        c.addEntry(e.startBooleanToggle(Text.translatable("config.skystrike.debug"), cfg.debug)
+                .setDefaultValue(def.debug).setSaveConsumer(v -> cfg.debug = v).build());
         c.addEntry(e.startFloatField(Text.translatable("config.skystrike.power"), cfg.power)
                 .setMin(0.5f).setMax(50f)
                 .setDefaultValue(def.power).setSaveConsumer(v -> cfg.power = v).build());

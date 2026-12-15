@@ -8,9 +8,11 @@ import net.minecraft.entity.projectile.thrown.ThrownItemEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.particle.ParticleTypes;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
+import net.minecraft.text.Text;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.BlockPos;
@@ -51,6 +53,12 @@ public class DroneEntity extends ThrownItemEntity {
     @Override
     protected double getGravity() {
         return 0.0;
+    }
+
+    /** Vanilla hides small entities beyond ~64 blocks; the drone must stay visible from far away. */
+    @Override
+    public boolean shouldRender(double distance) {
+        return distance < 256.0 * 256.0;
     }
 
     private void updateRotationFromVelocity() {
@@ -98,6 +106,13 @@ public class DroneEntity extends ThrownItemEntity {
             }
             setVelocity(vel);
 
+            if (cfg.debug && age % 10 == 0 && getOwner() instanceof ServerPlayerEntity p) {
+                p.sendMessage(Text.literal((diving ? "Шахед: пике, до цели " : "Шахед: полёт, до цели ")
+                        + (int) Math.sqrt(pos.squaredDistanceTo(target)) + " м, высота " + (int) pos.y), true);
+            }
+
+            // visible trail even if the model is hidden for any reason
+            sw.spawnParticles(ParticleTypes.LARGE_SMOKE, pos.x, pos.y, pos.z, 2, 0.1, 0.1, 0.1, 0.0);
             sw.spawnParticles(ParticleTypes.SMOKE, pos.x, pos.y, pos.z, 1, 0.05, 0.05, 0.05, 0.0);
             if (diving) {
                 sw.spawnParticles(ParticleTypes.FLAME, pos.x, pos.y, pos.z, 1, 0.05, 0.05, 0.05, 0.01);
