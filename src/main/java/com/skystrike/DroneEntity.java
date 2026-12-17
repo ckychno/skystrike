@@ -78,6 +78,10 @@ public class DroneEntity extends ThrownItemEntity {
                 return;
             }
             SkyStrikeConfig cfg = SkyStrikeConfig.INSTANCE;
+            if (!cfg.enabled) { // switched off: drones already in the air disappear too
+                discard();
+                return;
+            }
             Vec3d pos = getPos();
             double dx = target.x - pos.x, dz = target.z - pos.z;
             double hd = Math.sqrt(dx * dx + dz * dz);
