@@ -138,6 +138,10 @@ public class DroneEntity extends ThrownItemEntity {
     }
 
     private void detonate(ServerWorld sw, Vec3d pos, BlockPos groundPos) {
+        if (!SkyStrikeConfig.INSTANCE.enabled) { // switched off: no explosion, no effects
+            discard();
+            return;
+        }
         BlockState ground = sw.getBlockState(groundPos);
         if (ground.isAir() || !ground.getFluidState().isEmpty()) {
             ground = Blocks.STONE.getDefaultState();

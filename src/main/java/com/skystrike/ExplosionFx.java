@@ -39,6 +39,7 @@ public final class ExplosionFx {
     }
 
     public static void start(ServerWorld world, Vec3d pos, BlockState ground, float power) {
+        if (!SkyStrikeConfig.INSTANCE.enabled) return;
         Task t = new Task(world, pos, ground, power);
         Random r = world.getRandom();
 
@@ -67,6 +68,10 @@ public final class ExplosionFx {
 
     public static void tick(ServerWorld world) {
         if (TASKS.isEmpty()) return;
+        if (!SkyStrikeConfig.INSTANCE.enabled) { // switched off: stop smoke/dust that is still running
+            TASKS.clear();
+            return;
+        }
         Iterator<Task> it = TASKS.iterator();
         while (it.hasNext()) {
             Task t = it.next();
