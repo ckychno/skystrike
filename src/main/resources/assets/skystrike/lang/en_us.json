@@ -17,5 +17,7 @@
   "config.skystrike.diveSpeed": "Dive speed (blocks/tick)",
   "config.skystrike.cooldown": "Cooldown (ticks)",
   "config.skystrike.smokeTicks": "Smoke duration (ticks)",
-  "config.skystrike.debug": "Show drone status in action bar"
+  "config.skystrike.debug": "Show drone status in action bar",
+  "message.skystrike.now_on": "Sky Strike is now ON",
+  "message.skystrike.now_off": "Sky Strike is now OFF"
 }

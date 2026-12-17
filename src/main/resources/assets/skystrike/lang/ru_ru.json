@@ -17,5 +17,7 @@
   "config.skystrike.diveSpeed": "Скорость пикирования (блоков/тик)",
   "config.skystrike.cooldown": "Перезарядка (тиков)",
   "config.skystrike.smokeTicks": "Длительность дыма (тиков)",
-  "config.skystrike.debug": "Показывать статус дрона над хотбаром"
+  "config.skystrike.debug": "Показывать статус дрона над хотбаром",
+  "message.skystrike.now_on": "Шахед ВКЛЮЧЁН",
+  "message.skystrike.now_off": "Шахед ВЫКЛЮЧЕН"
 }

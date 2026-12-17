@@ -10,6 +10,6 @@ public class ModMenuIntegration implements ModMenuApi {
     public ConfigScreenFactory<?> getModConfigScreenFactory() {
         return parent -> FabricLoader.getInstance().isModLoaded("cloth-config")
                 ? ClothConfigScreen.build(parent)
-                : parent; // without Cloth Config there is no screen; edit config/skystrike.json
+                : new SimpleConfigScreen(parent); // no Cloth Config: simple built-in screen
     }
 }
